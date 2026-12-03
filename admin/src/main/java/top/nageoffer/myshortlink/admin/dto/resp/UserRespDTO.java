@@ -1,6 +1,8 @@
 package top.nageoffer.myshortlink.admin.dto.resp;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import lombok.Data;
+import top.nageoffer.myshortlink.admin.common.serialize.PhoneDesensitizationSerializer;
 
 @Data
 public class UserRespDTO {
@@ -23,6 +25,7 @@ public class UserRespDTO {
     /**
      * 手机号
      */
+    @JsonSerialize(using = PhoneDesensitizationSerializer.class)
     private String phone;
 
     /**
